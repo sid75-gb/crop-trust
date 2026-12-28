@@ -41,24 +41,36 @@ Task: build an app that analyses leaf photos, identifies likely diseases, and gi
 5. Language toggle: English / Hindi / Marathi.
 6. Safety note always visible.
 
-## 5. Scope (keep it small) — NOT LOCKED YET
+## 5. Scope — LOCKED (Stage 1.7)
 
-The final crops and diseases are chosen in Stage 1 **only after** the class lists of PlantVillage and FieldPlant have been inspected and compared. Nothing below is final.
+- **Crops (2):** `corn`, `tomato`
+- **Classes (7):** `corn___healthy`, `corn___leaf_blight`, `corn___common_rust`, `corn___gray_leaf_spot`, `tomato___healthy`, `tomato___yellow_leaf_curl_virus`, `tomato___blight`
+- **FieldPlant evaluation unit:** Individual bounding-box leaf crops cut at load time from `data/raw/fieldplant/train/_annotations.csv` (never saved as image copies), split strictly by original `source_image`.
+- **FieldPlant duplicate policy:** Exclude all 37 cross-class exact duplicate groups (conflicting labels on byte-identical images) and deduplicate same-class exact duplicates (keep 1 canonical image per SHA-256 hash) before splitting.
+- **FieldPlant 4-way split proportions (`source_image`-disjoint, stratified by class where possible):** `15% fp_calib_quality` / `15% fp_calib_temp` / `20% fp_calib_conf` / `50% fp_test`. Small-support classes (e.g., `corn___gray_leaf_spot`, `corn___common_rust`) have limited calibration support, so confidence/coverage results are exploratory with no formal conformal guarantee.
+- **Tomato blight note:** PlantVillage `Tomato___Early_blight` and `Tomato___Late_blight` are merged into `tomato___blight` to match FieldPlant `Tomato blight leaf`; advice must note that Early vs. Late Blight subtype requires field scouting / KVK confirmation.
 
-- **Original proposal (candidate only):** Tomato, Potato, Grape. This proposal was made before FieldPlant was chosen. If FieldPlant does not contain reliably matching classes for these crops, the crop list must change.
-- **Candidate PlantVillage classes (seen in the local folders, not a decision):**
-  `Grape___Black_rot`, `Grape___Esca_Black_Measles`, `Grape___healthy`, `Grape___Leaf_blight_Isariopsis_Leaf_Spot`,
-  `Potato___Early_blight`, `Potato___healthy`, `Potato___Late_blight`,
-  `Tomato___Bacterial_spot`, `Tomato___Early_blight`, `Tomato___Late_blight`, `Tomato___healthy`.
-- **FieldPlant classes:** NOT YET KNOWN for the local export. The research description says 27 disease classes, but we have not verified which of them are in the local v11 export.
-- Only classes that can be matched **reliably** between the two datasets are used for the field comparison. Everything else is excluded and the reason is recorded.
-- Anything outside the final scope must give "cannot tell", not a guess.
+**Final scope (locked in Stage 1.7):**
 
-**Final scope (human fills in Stage 1, step 1.7):**
+| Crop | Disease class (our name) | PlantVillage folder (verified) | FieldPlant class (verified) | PV image count | FP raw boxes / unique imgs (pre-dedup) | Reliable match? |
+|---|---|---|---|---:|---:|---|
+| corn | `corn___healthy` | `Corn_(maize)___healthy` | `Corn Healthy` | 1,162 | 152 / 105 | Yes (exact) |
+| corn | `corn___leaf_blight` | `Corn_(maize)___Northern_Leaf_Blight` | `Corn leaf blight` | 985 | 1,652 / 1,111 | Yes (FP uses general blight label) |
+| corn | `corn___common_rust` | `Corn_(maize)___Common_rust_` | `Corn rust leaf` | 1,192 | 49 / 46 | Yes (modest FP support) |
+| corn | `corn___gray_leaf_spot` | `Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot` | `Corn Gray leaf spot` | 513 | 54 / 30 | Yes (small FP support) |
+| tomato | `tomato___healthy` | `Tomato___healthy` | `Tomato healthy` | 1,591 | 279 / 141 | Yes (leaf crops required) |
+| tomato | `tomato___yellow_leaf_curl_virus` | `Tomato___Tomato_Yellow_Leaf_Curl_Virus` | `Tomato leaf yellow virus` | 5,357 | 115 / 66 | Yes |
+| tomato | `tomato___blight` | `Tomato___Early_blight` + `Tomato___Late_blight` | `Tomato blight leaf` | 1,000 + 1,909 | 404 / 359 | Yes (PV Early+Late merged) |
 
-| Crop | Disease class (our name) | PlantVillage folder (verified) | FieldPlant class (verified) | PV image count | FP usable count | Reliable match? |
-|---|---|---|---|---|---|---|
-| | | | | | | |
+**Excluded classes and reasons:**
+- **Potato & Grape (PlantVillage):** Absent from FieldPlant.
+- **Cassava (5 classes in FieldPlant):** Absent from PlantVillage.
+- **Other Corn classes (12 classes in FieldPlant):** No matching classes in PlantVillage.
+- **`Tomato Brown Spots` (FieldPlant, 952 imgs):** Ambiguous across PlantVillage `Septoria_leaf_spot`, `Bacterial_spot`, `Target_Spot`, and `Early_blight`.
+- **`Tomato bacterial wilt` (FieldPlant, 1 img):** Absent from PlantVillage and insufficient support.
+- **`Tomato leaf mosaic virus` (FieldPlant, 13 imgs pre-dedup):** Too few unique images across 4 disjoint splits after removing cross-class duplicates.
+- **All other PlantVillage crops/classes:** Out of scope (eligible only for `unsupported_crop` junk checks where specified in Stage 3).
+
 
 ## 6. Datasets
 
@@ -314,7 +326,7 @@ All field numbers below are planned and depend on section 6.3 being completed.
 Status on 25 Nov 2026. Nothing is ticked unless it was confirmed.
 
 - [x] 0 Repo setup — done (pushed to origin/main)
-- [ ] 1 Datasets, verification and scope — **in progress**
+- [x] 1 Datasets, verification and scope — done
   - done: FieldPlant _annotations.csv format & CC BY 4.0 license verified; PlantVillage per-class counts recorded; Stage 1.5 no new package needed.
 - [ ] 2 Data prep and splits
 - [ ] 3 Junk set
