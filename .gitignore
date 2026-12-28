@@ -1,0 +1,21 @@
+# Raw datasets and generated/non-leaf data
+data/raw/
+data/junk/
+data/junk_nonleaf/
+
+# Virtual environments and Python cache
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Secrets and environment
+.env
+
+# Large model weights (>50 MB) and debug checkpoints
+models/*.pt
+models/*.pth
+!models/.gitkeep
+
