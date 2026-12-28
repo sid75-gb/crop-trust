@@ -75,7 +75,7 @@ We have no photos of our own. We use public datasets only.
 | Category folders | 38 (counted in an earlier inspection) |
 | Image files | **54,305** (confirmed by a PowerShell recursive count of .jpg/.jpeg/.png/.webp) |
 | Crops seen | Apple, Blueberry, Cherry, Corn, Grape, Orange, Peach, Pepper bell, Potato, Raspberry, Soybean, Squash, Strawberry, Tomato |
-| Per-class counts | **Not recorded yet** |
+| Per-class counts | Recorded in Stage 1.3 across all 38 folders (no leaf_grouping metadata file in data/raw/plantvillage/) |
 | Image decode check | **Not done yet** |
 
 **FieldPlant — real-world candidate (NOT yet usable)**
@@ -87,11 +87,11 @@ We have no photos of our own. We use public datasets only.
 | What the export README says | 5,156 images; leaves annotated in **TensorFlow Object Detection format**; auto-orientation applied; no augmentation |
 | What the research description says | 5,170 images, 8,629 annotated leaves, 27 disease classes (per `README.dataset.txt`). **This does not describe the local folder.** The local folder has 5,156 images |
 | Source page named in the README | https://universe.roboflow.com/plant-disease-detection/fieldplant |
-| Files in `train/` | **5,157** total; **5,156** are images; **0** are `.txt` files; **1** non-image file whose type is not yet identified |
-| Annotation files and format | **NOT verified.** Zero `.txt` files does NOT mean annotations are missing. Do not assume XML, JSON, TFRecord or any other format until observed |
+| Files in `train/` | 5,157 total; 5,156 .jpg images; 0 .txt files; 1 plain-text CSV (_annotations.csv, 948,635 bytes) |
+| Annotation files and format | Verified: data/raw/fieldplant/train/_annotations.csv — plain-text CSV with columns filename,width,height,class,xmin,ymin,xmax,ymax (TensorFlow Object Detection CSV; readable with Python stdlib csv / pandas, no new package needed) |
 | Classes in the local export | **NOT verified** |
 | Image decode check | **Not done yet** |
-| Licence | **Not checked yet** |
+| Licence | CC BY 4.0 (per README.dataset.txt) |
 
 **PlantDoc — dropped**
 
@@ -102,6 +102,8 @@ We have no photos of our own. We use public datasets only.
 | Sparse-checkout attempts | Made, but the expected `train/` folder was still missing at the time of checking. The result of the last attempt is not confirmed |
 | Current state | Treat the folder as an **incomplete, failed checkout**. It is NOT extracted and NOT usable. It may contain its own `.git` folder |
 | Decision | Not part of the current workflow. Not deleted yet (the project owner decides later). Do not use it unless the owner deliberately reconsiders |
+
+Stage 1.4 check: Test-Path .\data\raw\plantdoc\train -> False; Test-Path .\data\raw\plantdoc\.git -> False.
 
 ### 6.2 Intended roles (decisions currently intended)
 
@@ -311,10 +313,9 @@ All field numbers below are planned and depend on section 6.3 being completed.
 
 Status on 25 Nov 2026. Nothing is ticked unless it was confirmed.
 
-- [ ] 0 Repo setup — **not started**
+- [x] 0 Repo setup — done (pushed to origin/main)
 - [ ] 1 Datasets, verification and scope — **in progress**
-  - done: PlantVillage downloaded and extracted (54,305 images); FieldPlant downloaded and extracted (5,156 images); PlantDoc checkout failed and dropped
-  - pending: FieldPlant annotation inspection, per-class counts, image decode checks, class overlap, final scope, `config.py`
+  - done: FieldPlant _annotations.csv format & CC BY 4.0 license verified; PlantVillage per-class counts recorded; Stage 1.5 no new package needed.
 - [ ] 2 Data prep and splits
 - [ ] 3 Junk set
 - [ ] 4 Train classifier
