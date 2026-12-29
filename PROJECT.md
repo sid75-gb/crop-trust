@@ -328,7 +328,7 @@ Status on 25 Nov 2026. Nothing is ticked unless it was confirmed.
 - [x] 0 Repo setup — done (pushed to origin/main)
 - [x] 1 Datasets, verification and scope — done
   - done: FieldPlant _annotations.csv format & CC BY 4.0 license verified; PlantVillage per-class counts recorded; Stage 1.5 no new package needed.
-- [ ] 2 Data prep and splits
+- [x] 2 Data prep and splits — done
 - [ ] 3 Junk set
 - [ ] 4 Train classifier
 - [ ] 5 Baseline evaluation
