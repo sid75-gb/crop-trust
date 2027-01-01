@@ -92,11 +92,11 @@ FP_SPLIT_RATIOS: dict[str, float] = {
 # FieldPlant evaluation unit: bounding-box leaf crops cut at load time (never saved as copies)
 FP_EVAL_UNIT: str = "leaf_crop"
 
-# Quality-gate threshold placeholders (tuned in Stage 6 on fp_calib_quality vs junk_calib blur/dark)
-QUALITY_BLUR_MIN: float | None = None
-QUALITY_BRIGHTNESS_MIN: float | None = None
-QUALITY_BRIGHTNESS_MAX: float | None = None
-QUALITY_MIN_RESOLUTION: int | None = None
+# Quality-gate thresholds (locked in Stage 6.3 from eval/reports/quality_tuning.md)
+QUALITY_BLUR_MIN: float | None = 48.03
+QUALITY_BRIGHTNESS_MIN: float | None = 44.0
+QUALITY_BRIGHTNESS_MAX: float | None = 220.0
+QUALITY_MIN_RESOLUTION: int | None = 128
 
 # Decision threshold placeholders (set in Stage 7; never tuned on test sets)
 SURE_PROB_THRESHOLD: float | None = None

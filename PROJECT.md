@@ -332,7 +332,7 @@ Status on 25 Nov 2026. Nothing is ticked unless it was confirmed.
 - [x] 3 Junk set — done
 - [x] 4 Train the classifier — done
 - [x] 5 Baseline evaluation — done
-- [ ] 6 Photo quality gate
+- [x] 6 Image quality gate — done
 - [ ] 7 Confidence and "not sure"
 - [ ] 8 Advice knowledge base
 - [ ] 9 Severity estimate
