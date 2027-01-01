@@ -1,0 +1,79 @@
+{
+  "method": "LAC",
+  "score_formula": "1.0 - p_cal(y | x)",
+  "inclusion_rule": "1.0 - p_cal(c | x) <= q_hat",
+  "logit_space": "global_7_class",
+  "alpha": 0.1,
+  "target_coverage": 0.9,
+  "temperature_used": 3.7716860532889833,
+  "q_hat": 0.9418841746318622,
+  "prob_threshold": 0.05811582536813775,
+  "quantile_index_k": 484,
+  "split_used": "data/splits/fp_calib_conf.csv",
+  "n_samples": 536,
+  "n_source_images": 335,
+  "metrics_scope": "in_sample_calibration_fit_on_fp_calib_conf",
+  "in_sample_empirical_coverage": 0.9029850746268657,
+  "in_sample_avg_set_size": 5.175373134328358,
+  "in_sample_set_size_distribution": {
+    "size_0": 0,
+    "size_1": 34,
+    "size_2": 34,
+    "size_3": 29,
+    "size_4": 42,
+    "size_5": 107,
+    "size_6": 148,
+    "size_7": 142,
+    "size_4_plus": 439
+  },
+  "in_sample_per_class_coverage": {
+    "corn___healthy": {
+      "covered": 30,
+      "total": 30,
+      "coverage": 1.0
+    },
+    "corn___leaf_blight": {
+      "covered": 300,
+      "total": 329,
+      "coverage": 0.9118541033434651
+    },
+    "corn___common_rust": {
+      "covered": 8,
+      "total": 8,
+      "coverage": 1.0
+    },
+    "corn___gray_leaf_spot": {
+      "covered": 12,
+      "total": 12,
+      "coverage": 1.0
+    },
+    "tomato___healthy": {
+      "covered": 38,
+      "total": 51,
+      "coverage": 0.7450980392156863
+    },
+    "tomato___yellow_leaf_curl_virus": {
+      "covered": 17,
+      "total": 27,
+      "coverage": 0.6296296296296297
+    },
+    "tomato___blight": {
+      "covered": 79,
+      "total": 79,
+      "coverage": 1.0
+    }
+  },
+  "descriptive_quality_pass": 528,
+  "descriptive_quality_fail": 8,
+  "descriptive_quality_fail_reasons": {
+    "blur": 7,
+    "low_resolution": 1
+  },
+  "small_support_classes": [
+    "corn___common_rust",
+    "corn___gray_leaf_spot"
+  ],
+  "model_path": "models/classifier_lab.pt",
+  "temperature_path": "models/temperature.json",
+  "exploratory_note": "In-sample calibration-fit metrics on fp_calib_conf only (out-of-sample evaluation occurs on fp_test in Step 7.4). Small per-class support and multiple bounding-box leaf crops per source_image mean exchangeability is approximate; treat coverage estimates as exploratory only with no formal conformal guarantee."
+}

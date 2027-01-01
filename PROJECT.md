@@ -333,7 +333,7 @@ Status on 25 Nov 2026. Nothing is ticked unless it was confirmed.
 - [x] 4 Train the classifier — done
 - [x] 5 Baseline evaluation — done
 - [x] 6 Image quality gate — done
-- [ ] 7 Confidence and "not sure"
+- [x] 7 Calibration & uncertainty — done
 - [ ] 8 Advice knowledge base
 - [ ] 9 Severity estimate
 - [ ] 10 Pipeline

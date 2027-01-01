@@ -98,10 +98,10 @@ QUALITY_BRIGHTNESS_MIN: float | None = 44.0
 QUALITY_BRIGHTNESS_MAX: float | None = 220.0
 QUALITY_MIN_RESOLUTION: int | None = 128
 
-# Decision threshold placeholders (set in Stage 7; never tuned on test sets)
-SURE_PROB_THRESHOLD: float | None = None
-POSSIBLE_MAX_SET_SIZE: int | None = None
-MISMATCH_CONF_THRESHOLD: float | None = None
+# Decision thresholds (locked in Stage 7.3; never tuned on test sets)
+SURE_PROB_THRESHOLD: float | None = 0.60
+POSSIBLE_MAX_SET_SIZE: int | None = 3
+MISMATCH_CONF_THRESHOLD: float | None = 0.25
 
 # Predetermined Stage 3.2 physical junk generation constants
 JUNK_MAX_PER_TYPE: int = 100

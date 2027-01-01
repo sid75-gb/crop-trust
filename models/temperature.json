@@ -1,0 +1,28 @@
+{
+  "temperature": 3.7716860532889833,
+  "logit_space": "global_7_class",
+  "split_used": "data/splits/fp_calib_temp.csv",
+  "n_samples": 390,
+  "n_source_images": 250,
+  "n_bins": 10,
+  "metrics_scope": "in_sample_calibration_fit_on_fp_calib_temp",
+  "in_sample_pre_nll": 2.689144934229883,
+  "in_sample_post_nll": 1.5689850427860887,
+  "in_sample_pre_ece": 0.32253387570381165,
+  "in_sample_post_ece": 0.14587512612342834,
+  "in_sample_pre_mean_conf": 0.8036529346925538,
+  "in_sample_post_mean_conf": 0.43179483088181075,
+  "in_sample_accuracy": 0.482051283121109,
+  "descriptive_quality_pass": 385,
+  "descriptive_quality_fail": 5,
+  "descriptive_quality_fail_reasons": {
+    "blur": 5
+  },
+  "small_support_classes": [
+    "corn___common_rust",
+    "corn___gray_leaf_spot",
+    "tomato___yellow_leaf_curl_virus"
+  ],
+  "model_path": "models/classifier_lab.pt",
+  "exploratory_note": "In-sample calibration-fit metrics on fp_calib_temp only (out-of-sample evaluation occurs on fp_test in Step 7.4). Calibration support is small for some classes; treat results as exploratory with no formal guarantee."
+}
