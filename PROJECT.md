@@ -331,7 +331,7 @@ Status on 25 Nov 2026. Nothing is ticked unless it was confirmed.
 - [x] 2 Data prep and splits — done
 - [x] 3 Junk set — done
 - [x] 4 Train the classifier — done
-- [ ] 5 Baseline evaluation
+- [x] 5 Baseline evaluation — done
 - [ ] 6 Photo quality gate
 - [ ] 7 Confidence and "not sure"
 - [ ] 8 Advice knowledge base
