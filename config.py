@@ -102,3 +102,9 @@ QUALITY_MIN_RESOLUTION: int | None = None
 SURE_PROB_THRESHOLD: float | None = None
 POSSIBLE_MAX_SET_SIZE: int | None = None
 MISMATCH_CONF_THRESHOLD: float | None = None
+
+# Predetermined Stage 3.2 physical junk generation constants
+JUNK_MAX_PER_TYPE: int = 100
+JUNK_DARK_FACTOR: float = 0.25
+JUNK_BLUR_SIGMA_FRAC: float = 0.015
+JUNK_BLUR_MIN_SIGMA: float = 5.0

@@ -329,7 +329,7 @@ Status on 25 Nov 2026. Nothing is ticked unless it was confirmed.
 - [x] 1 Datasets, verification and scope — done
   - done: FieldPlant _annotations.csv format & CC BY 4.0 license verified; PlantVillage per-class counts recorded; Stage 1.5 no new package needed.
 - [x] 2 Data prep and splits — done
-- [ ] 3 Junk set
+- [x] 3 Junk set — done
 - [ ] 4 Train classifier
 - [ ] 5 Baseline evaluation
 - [ ] 6 Photo quality gate
